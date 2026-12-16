@@ -1,0 +1,61 @@
+npm install express passport passport-local express-session bcrypt
+
+Program9/
+│
+├── App.js
+│
+└── models/
+    └── User.js
+
+  
+POST
+ http://localhost:3000/register
+In Postman, select Body → raw → JSON.
+Request:
+{
+    "username": "student1",
+    "password": "123456"
+}
+
+Test Case 2: Verify MongoDB
+Open MongoDB Compass and connect to:
+mongodb://127.0.0.1:27017
+Navigate to:
+PassportDB
+users
+
+Test Case 3: Login with correct credentials
+POST
+ http://localhost:3000/login
+Request:
+{
+    "username": "student1",
+    "password": "123456"
+}
+
+Test Case 4: Login with incorrect password
+POST
+ http://localhost:3000/login
+Request:
+{
+    "username": "student1",
+    "password": "wrong123"
+}
+
+
+Test Case 5: Access protected route
+GET
+ http://localhost:3000/home
+Use the same Postman session after successful login.
+
+Test Case 6: Logout
+POST
+ http://localhost:3000/logout
+
+
+Test Case 7: Access home after logout
+GET
+ http://localhost:3000/home
+
+
+  
